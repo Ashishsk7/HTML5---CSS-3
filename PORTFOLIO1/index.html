@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHISH GUPTA // アシシュ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Japanese Cyberpunk Palette */
+    --neon-pink: #ff007f;
+    --neon-purple: #bc13fe;
+    --cyan: #00f3ff;
+    --black: #0a0a0c;
+    --dark-purple: #1a0b2e;
+    --white: #f0f0f0;
+    --scanline: rgba(255, 0, 127, 0.05);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Noto Sans JP', 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* CRT & Scanline Effects */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      var(--scanline) 0px,
+      var(--scanline) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Boot screen */
+  #boot {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    font-family: 'Share Tech Mono', monospace;
+    animation: bootFade 0.5s ease 2.5s forwards;
+  }
+
+  @keyframes bootFade { to { opacity: 0; visibility: hidden; } }
+
+  .boot-line { opacity: 0; color: var(--neon-pink); line-height: 1.8; }
+  .boot-line:nth-child(1) { animation: appear 0.1s 0.2s forwards; }
+  .boot-line:nth-child(2) { animation: appear 0.1s 0.5s forwards; }
+  .boot-line:nth-child(3) { animation: appear 0.1s 1.0s forwards; color: var(--cyan); }
+
+  @keyframes appear { to { opacity: 1; } }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 800;
+    background: rgba(10, 10, 12, 0.9);
+    border-bottom: 2px solid var(--neon-pink);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'Press Start 2P';
+    font-size: 0.6rem;
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    transition: 0.3s;
+  }
+  .nav-links a:hover { color: var(--neon-pink); text-shadow: 0 0 8px var(--neon-pink); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+    background: linear-gradient(to bottom, var(--dark-purple), var(--black));
+  }
+
+  .hero-kanji {
+    position: absolute;
+    right: 5%;
+    font-size: 15rem;
+    color: rgba(255, 0, 127, 0.03);
+    user-select: none;
+    font-weight: bold;
+  }
+
+  .hero-name {
+    font-family: 'Press Start 2P';
+    font-size: clamp(2rem, 8vw, 4rem);
+    color: var(--white);
+    text-shadow: 4px 4px var(--neon-pink), -2px -2px var(--cyan);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .hero-tagline {
+    font-size: 1.5rem;
+    color: var(--cyan);
+    margin-bottom: 2rem;
+    font-family: 'Share Tech Mono';
+  }
+
+  /* Skills Grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .skill-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid var(--neon-pink);
+    padding: 1.5rem;
+    transition: 0.3s;
+  }
+
+  .skill-card:hover {
+    background: rgba(255, 0, 127, 0.1);
+    transform: translateX(10px);
+  }
+
+  .skill-name {
+    font-family: 'Press Start 2P';
+    font-size: 0.7rem;
+    margin-bottom: 1rem;
+    color: var(--cyan);
+  }
+
+  .skill-bar-wrap {
+    height: 8px;
+    background: #222;
+    border-radius: 10px;
+  }
+
+  .skill-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+    box-shadow: 0 0 10px var(--neon-pink);
+  }
+
+  .skill-status {
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    color: var(--neon-pink);
+    font-style: italic;
+  }
+
+  /* Section Titles */
+  .section-title {
+    font-family: 'Press Start 2P';
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--cyan);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+    color: var(--white);
+  }
+
+  section { padding: 6rem 10%; }
+
+  .btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border: 2px solid var(--neon-pink);
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Press Start 2P';
+    font-size: 0.6rem;
+    transition: 0.3s;
+    background: transparent;
+  }
+
+  .btn:hover {
+    background: var(--neon-pink);
+    box-shadow: 0 0 20px var(--neon-pink);
+    color: var(--black);
+  }
+
+  footer {
+    text-align: center;
+    padding: 4rem;
+    font-size: 0.8rem;
+    border-top: 1px solid #222;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <div class="boot-line">NEO-TOKYO OS v4.0.0</div>
+  <div class="boot-line">USER: ASHISH_GUPTA</div>
+  <div class="boot-line">STATUS: CONNECTED // 接続済み</div>
+</div>
+
+<nav>
+  <div class="nav-logo">アシシュ // ASHISH</div>
+  <ul class="nav-links">
+    <li><a href="#about">INFO</a></li>
+    <li><a href="#skills">TECH</a></li>
+    <li><a href="#contact">SIGNAL</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-kanji">技術</div>
+  <div class="hero-eyebrow" style="color: var(--neon-pink); font-family: 'Share Tech Mono';">&gt; SYSTEM_READY</div>
+  <h1 class="hero-name">ASHISH<br>GUPTA</h1>
+  <div class="hero-tagline">DEVELOPER // クリエイター</div>
+  <p style="max-width: 600px; line-height: 1.6; color: #aaa; margin-bottom: 2rem;">
+    Building digital experiences in the neon glow. Specialized in web architectures and exploring the depths of machine intelligence.
+  </p>
+  <a href="#skills" class="btn">INITIALIZE SKILLS</a>
+</section>
+
+<section id="about">
+  <h2 class="section-title">PROFILE.LOG</h2>
+  <p style="font-size: 1.1rem; line-height: 1.8; max-width: 800px;">
+    Hello, I'm Ashish. A passionate developer currently navigating the vast landscape of Computer Science. 
+    I focus on creating clean, efficient code and bridging the gap between human intent and machine execution. 
+    Always learning, always coding.
+  </p>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">TECHNICAL_STACK</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-name">HTML & CSS</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar" style="width: 80%"></div>
+      </div>
+      <div class="skill-status">STABLE [80%]</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-name">PYTHON</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar" style="width: 40%"></div>
+      </div>
+      <div class="skill-status">LEARNING... [PHASE 1]</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-name">JAVASCRIPT</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar" style="width: 55%"></div>
+      </div>
+      <div class="skill-status">STATUS: KINDA OK</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-name">C++</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar" style="width: 30%"></div>
+      </div>
+      <div class="skill-status">COMPILING KNOWLEDGE...</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">SEND_SIGNAL</h2>
+  <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+    <a href="#" class="btn">GITHUB</a>
+    <a href="#" class="btn">LINKEDIN</a>
+    <a href="mailto:ashish@example.com" class="btn">EMAIL_SERVER</a>
+  </div>
+</section>
+
+<footer>
+  ASHISH GUPTA // 2026 // <span style="color: var(--neon-pink);">NEO-TOKYO DESIGN</span><br>
+  <small>SYSTEM STABLE // NO ERRORS DETECTED</small>
+</footer>
+
+</body>
+</html>

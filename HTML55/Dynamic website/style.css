@@ -1,0 +1,127 @@
+:root {
+  --primary: #ff3e00; /* Racing Red */
+  --bg: #0a0a0a;
+  --text: #ffffff;
+  --font-heading: 'Syncopate', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Dashboard Navigation */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo span { color: var(--primary); }
+
+/* Hero Section */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  min-height: 90vh;
+  align-items: center;
+  padding: 0 4rem;
+}
+
+.tagline {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -2px;
+  margin-bottom: 2rem;
+}
+
+h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px white;
+  transition: 0.3s;
+}
+
+h1 span:hover {
+  color: var(--primary);
+  -webkit-text-stroke: 1.5px var(--primary);
+}
+
+p {
+  max-width: 400px;
+  font-size: 1.1rem;
+  color: #888;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.buttons { display: flex; gap: 1.5rem; }
+
+.btn {
+  padding: 1.2rem 2.5rem;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 0.8rem;
+  transition: 0.3s;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%); /* Slanted racing look */
+}
+
+.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.primary:hover {
+  background: white;
+  color: black;
+  transform: skewX(-5deg);
+}
+
+.secondary {
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+}
+
+/* Art Section */
+.hero-art {
+  position: relative;
+  height: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 62, 0, 0.2);
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}

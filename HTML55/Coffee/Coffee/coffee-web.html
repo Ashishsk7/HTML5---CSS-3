@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop | Cozy Vibes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --latte: #fdfaf5;
+            --espresso: #4a3728;
+            --cream: #f4ece2;
+            --accent: #8e735b;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--latte);
+            color: var(--espresso);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--espresso);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Button */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, background 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--espresso);
+            transform: translateY(-2px);
+        }
+
+        /* Content Sections */
+        section {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        /* Menu Styling */
+        .menu-title {
+            text-align: center;
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .menu-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.03);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive for Mobile */
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="logo">☕ Coffee Shop</span>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Menu</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <a href="https://www.starbucks.com" class="btn">Learn More</a>
+    </div>
+
+    <section>
+        <div class="grid">
+            <div>
+                <h2>About Us</h2>
+                <p>We are a cozy coffee shop dedicated to serving fresh, delicious coffee and tasty pastries. Come relax and enjoy the perfect cup of coffee with us.</p>
+            </div>
+            <div>
+                <h2>Our Specialities</h2>
+                <ul>
+                    <li>✨ Fresh Brewed Coffee</li>
+                    <li>☕ Espresso Drinks</li>
+                    <li>🥐 Homemade Pastries</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="menu-title">Our Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3>Coffee</h3>
+                <ul>
+                    <li>Latte</li>  
+                    <li>Cappuccino</li>
+                    <li>Americano</li>
+                </ul>
+            </div>
+            <div class="menu-category">
+                <h3>Tea</h3>
+                <ul>
+                    <li>Green Tea</li>  
+                    <li>Black Tea</li>
+                    <li>Herbal Tea</li>   
+                </ul>
+            </div>
+            <div class="menu-category">
+                <h3>Pastries</h3>
+                <ul>
+                    <li>Croissant</li>  
+                    <li>Muffin</li>
+                    <li>Bagel</li>   
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Coffee-Shop. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
